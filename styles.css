@@ -1,0 +1,357 @@
+#__v2ex_reply_tree_root__ {
+  --v2ex-tree-font-size: 12px;
+  position: fixed;
+  top: 72px;
+  right: 16px;
+  width: 360px;
+  max-height: calc(100vh - 120px);
+  z-index: 9999;
+  background: #f9fafb;
+  border: 1px solid #d8dee9;
+  border-radius: 12px;
+  box-shadow: 0 8px 24px rgba(15, 23, 42, 0.15);
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  color: #0f172a;
+  font-family: "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
+}
+
+#__v2ex_reply_tree_root__.hidden {
+  display: none;
+}
+
+#__v2ex_reply_tree_toggle__ {
+  position: fixed;
+  right: 16px;
+  bottom: 20px;
+  width: 48px;
+  height: 48px;
+  border: none;
+  border-radius: 999px;
+  background: radial-gradient(circle at 30% 30%, #334155, #0b1220);
+  color: #fff;
+  cursor: pointer;
+  z-index: 10000;
+  box-shadow: 0 10px 24px rgba(15, 23, 42, 0.28);
+  border: 1px solid rgba(255, 255, 255, 0.26);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+#__v2ex_reply_tree_toggle__.v2ex-tree-fab:hover {
+  transform: translateY(-1px) scale(1.02);
+}
+
+#__v2ex_reply_tree_toggle__.v2ex-tree-fab svg {
+  width: 23px;
+  height: 23px;
+  stroke: #f8fafc;
+  stroke-width: 1.8;
+  fill: none;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.v2ex-tree-header {
+  display: block;
+  position: sticky;
+  top: 0;
+  z-index: 4;
+  flex: 0 0 auto;
+  padding: 6px 8px;
+  border-bottom: 1px solid #e5e7eb;
+  background: linear-gradient(120deg, #f8fafc, #eef2ff);
+}
+
+.v2ex-tree-title {
+  font-size: 11px;
+  font-weight: 700;
+  line-height: 1;
+  color: #334155;
+  background: #e2e8f0;
+  border-radius: 999px;
+  padding: 3px 6px;
+}
+
+.v2ex-tree-refresh {
+  border: 1px solid #cbd5e1;
+  background: #fff;
+  border-radius: 6px;
+  padding: 0 7px;
+  height: 28px;
+  font-size: 12px;
+  cursor: pointer;
+}
+
+.v2ex-tree-select {
+  border: 1px solid #cbd5e1;
+  border-radius: 6px;
+  background: #fff;
+  color: #1f2937;
+  font-size: 12px;
+  height: 28px;
+  padding: 0 6px;
+  width: auto;
+  flex: 0 0 auto;
+  min-width: 56px;
+}
+
+.v2ex-tree-font-range {
+  width: 64px;
+  height: 24px;
+  flex: 0 0 64px;
+}
+
+.v2ex-tree-body {
+  max-height: none;
+  min-height: 0;
+  flex: 1 1 auto;
+  overflow: auto;
+  padding: 8px 8px 12px;
+}
+
+.v2ex-tree-list {
+  list-style: none;
+  margin: 0;
+  padding-left: 0;
+}
+
+.v2ex-tree-node {
+  margin-top: 4px;
+}
+
+.v2ex-tree-row {
+  display: flex;
+  align-items: flex-start;
+  gap: 5px;
+  margin-left: calc(var(--depth) * 14px);
+}
+
+.v2ex-tree-fold,
+.v2ex-tree-fold-spacer {
+  width: 20px;
+  height: 20px;
+  margin-top: 4px;
+  font-size: 14px;
+  line-height: 20px;
+  color: #334155;
+  flex: 0 0 20px;
+  text-align: center;
+}
+
+.v2ex-tree-fold {
+  border: none;
+  border-radius: 6px;
+  background: transparent;
+  cursor: pointer;
+}
+
+.v2ex-tree-fold:hover {
+  background: #eef2f7;
+}
+
+.v2ex-tree-avatar {
+  width: 20px;
+  height: 20px;
+  border-radius: 999px;
+  object-fit: cover;
+  margin-top: 4px;
+  flex: 0 0 20px;
+  border: 1px solid #d1d5db;
+}
+
+.v2ex-tree-link {
+  width: 100%;
+  border: none;
+  border-radius: 8px;
+  text-align: left;
+  background: #ffffff;
+  cursor: pointer;
+  padding: 6px 8px;
+  color: #1f2937;
+  font-size: var(--v2ex-tree-font-size);
+  line-height: 1.45;
+  border-left: 2px solid #bfdbfe;
+  white-space: normal;
+  word-break: break-word;
+}
+
+.v2ex-tree-text-toggle {
+  margin-top: 4px;
+  border: 1px solid #cbd5e1;
+  background: #fff;
+  color: #334155;
+  border-radius: 7px;
+  padding: 2px 6px;
+  height: 24px;
+  font-size: 11px;
+  cursor: pointer;
+  white-space: nowrap;
+  flex: 0 0 auto;
+}
+
+.v2ex-tree-text-toggle:hover {
+  background: #f1f5f9;
+}
+
+.v2ex-tree-link:hover {
+  background: #eff6ff;
+  border-left-color: #3b82f6;
+}
+
+.v2ex-tree-empty {
+  font-size: var(--v2ex-tree-font-size);
+  color: #64748b;
+  padding: 8px;
+}
+
+.v2ex-tree-toolbar {
+  display: flex;
+  gap: 4px;
+  align-items: center;
+  flex-wrap: nowrap;
+  overflow-x: auto;
+  overflow-y: visible;
+  scrollbar-width: thin;
+  padding: 1px 0;
+}
+
+.v2ex-tree-search-input {
+  width: 72px;
+  min-width: 72px;
+  height: 28px;
+  border: 1px solid #cbd5e1;
+  border-radius: 6px;
+  padding: 0 6px;
+  font-size: 12px;
+  color: #0f172a;
+  background: #fff;
+}
+
+.v2ex-tree-search-input:focus {
+  outline: none;
+  border-color: #60a5fa;
+  box-shadow: 0 0 0 3px rgba(96, 165, 250, 0.2);
+}
+
+.v2ex-tree-search-input.is-invalid {
+  border-color: #ef4444;
+  box-shadow: 0 0 0 3px rgba(239, 68, 68, 0.16);
+}
+
+.v2ex-tree-search-btn {
+  border: 1px solid #bfdbfe;
+  background: #eff6ff;
+  color: #1d4ed8;
+  border-radius: 6px;
+  height: 28px;
+  padding: 0 7px;
+  font-size: 12px;
+  cursor: pointer;
+  white-space: nowrap;
+}
+
+.v2ex-tree-search-btn:hover {
+  background: #dbeafe;
+}
+
+.v2ex-tree-link-focus {
+  background: #dbeafe;
+  border-left-color: #2563eb;
+}
+
+.v2ex-tree-hint {
+  display: none;
+  position: absolute;
+  top: auto;
+  bottom: 10px;
+  left: 10px;
+  right: 10px;
+  z-index: 5;
+  margin: 0;
+  border-radius: 9px;
+  padding: 7px 10px;
+  font-size: 12px;
+  line-height: 1.35;
+  border-left: 3px solid transparent;
+  box-shadow: 0 3px 12px rgba(15, 23, 42, 0.08);
+  pointer-events: none;
+}
+
+.v2ex-tree-hint.show {
+  display: block;
+}
+
+.v2ex-tree-hint.is-info {
+  background: #f1f5ff;
+  color: #1e3a8a;
+  border-left-color: #60a5fa;
+}
+
+.v2ex-tree-hint.is-success {
+  background: #ecfdf3;
+  color: #14532d;
+  border-left-color: #34d399;
+}
+
+.v2ex-tree-hint.is-error {
+  background: #fff4f4;
+  color: #991b1b;
+  border-left-color: #f87171;
+}
+
+.v2ex-tree-media {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  margin-top: 4px;
+}
+
+.v2ex-tree-thumb {
+  width: 34px;
+  height: 34px;
+  border-radius: 6px;
+  border: 1px solid #d1d5db;
+  object-fit: cover;
+  cursor: pointer;
+  background: #fff;
+}
+
+.v2ex-tree-thumb:hover {
+  border-color: #60a5fa;
+}
+
+.v2ex-tree-thumb-more {
+  font-size: 11px;
+  color: #475569;
+}
+
+.v2ex-tree-resize-handle {
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 8px;
+  height: 100%;
+  cursor: ew-resize;
+  background: transparent;
+}
+
+.v2ex-tree-resizing {
+  cursor: ew-resize;
+  user-select: none;
+}
+
+div.cell.v2ex-tree-highlight {
+  animation: v2ex-tree-flash 1.2s ease;
+}
+
+@keyframes v2ex-tree-flash {
+  0% {
+    background: #fffbe8;
+  }
+  100% {
+    background: transparent;
+  }
+}

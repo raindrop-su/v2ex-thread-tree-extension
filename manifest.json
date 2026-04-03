@@ -1,0 +1,14 @@
+{
+  "manifest_version": 3,
+  "name": "V2EX Reply Tree",
+  "version": "1.0.0",
+  "description": "Render V2EX topic replies as a tree for easier reading.",
+  "content_scripts": [
+    {
+      "matches": ["https://www.v2ex.com/t/*"],
+      "js": ["content.js"],
+      "css": ["styles.css"],
+      "run_at": "document_idle"
+    }
+  ]
+}
